@@ -70,7 +70,12 @@ body.mode-view .notes:empty:before{content:""}
 .mtab{font-family:inherit;font-weight:700;font-size:13px;color:#7a7a82;background:transparent;border:none;padding:8px 13px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s}
 .mtab:hover{color:var(--ink);background:#f1f1f3}
 .mtab.on{background:var(--brand);color:var(--brand-txt)}
-.mtab-y{align-self:center;font-weight:800;font-size:11px;color:#b0b0b8;padding:0 4px 0 10px;white-space:nowrap}
+.mtab[hidden]{display:none}
+.ysw{display:flex;align-items:center;gap:2px;flex:0 0 auto;background:#f1f1f3;border-radius:10px;padding:3px;margin-right:6px}
+.ysw button{border:none;background:transparent;color:var(--ink);width:26px;height:28px;border-radius:7px;font-size:15px;font-weight:800;cursor:pointer}
+.ysw button:hover:not(:disabled){background:var(--brand);color:var(--brand-txt)}
+.ysw button:disabled{opacity:.25;cursor:default}
+.ysw .ylab{font-weight:800;font-size:14px;color:var(--ink);min-width:40px;text-align:center}
 /* ---------- legend ---------- */
 .legend{max-width:1240px;margin:0 auto;padding:10px 24px 2px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .legend .ttl{font-size:12px;font-weight:800;color:#fff;opacity:.55;text-transform:uppercase;letter-spacing:1px}
@@ -559,8 +564,9 @@ body.apr-team .apr-add{display:inline-flex}
 
 <nav class="nav">
   <div class="nav-in">
+    <div class="ysw"><button data-yr="-1" aria-label="ano anterior">‹</button><span class="ylab"></span><button data-yr="1" aria-label="próximo ano">›</button></div>
     <button class="arrow" data-arrow="-1" aria-label="anterior">‹</button>
-    <div class="mtabs"><span class="mtab-y">2026</span><button class="mtab" data-go="1">Jan</button><button class="mtab" data-go="2">Fev</button><button class="mtab" data-go="3">Mar</button><button class="mtab" data-go="4">Abr</button><button class="mtab" data-go="5">Mai</button><button class="mtab" data-go="6">Jun</button><button class="mtab" data-go="7">Jul</button><button class="mtab" data-go="8">Ago</button><button class="mtab" data-go="9">Set</button><button class="mtab" data-go="10">Out</button><button class="mtab" data-go="11">Nov</button><button class="mtab" data-go="12">Dez</button><span class="mtab-y">2027</span><button class="mtab" data-go="13">Jan</button><button class="mtab" data-go="14">Fev</button><button class="mtab" data-go="15">Mar</button><button class="mtab" data-go="16">Abr</button><button class="mtab" data-go="17">Mai</button><button class="mtab" data-go="18">Jun</button><button class="mtab" data-go="19">Jul</button><button class="mtab" data-go="20">Ago</button><button class="mtab" data-go="21">Set</button><button class="mtab" data-go="22">Out</button><button class="mtab" data-go="23">Nov</button><button class="mtab" data-go="24">Dez</button></div>
+    <div class="mtabs"><button class="mtab" data-y="2026" data-go="1">Jan</button><button class="mtab" data-y="2026" data-go="2">Fev</button><button class="mtab" data-y="2026" data-go="3">Mar</button><button class="mtab" data-y="2026" data-go="4">Abr</button><button class="mtab" data-y="2026" data-go="5">Mai</button><button class="mtab" data-y="2026" data-go="6">Jun</button><button class="mtab" data-y="2026" data-go="7">Jul</button><button class="mtab" data-y="2026" data-go="8">Ago</button><button class="mtab" data-y="2026" data-go="9">Set</button><button class="mtab" data-y="2026" data-go="10">Out</button><button class="mtab" data-y="2026" data-go="11">Nov</button><button class="mtab" data-y="2026" data-go="12">Dez</button><button class="mtab" data-y="2027" data-go="13">Jan</button><button class="mtab" data-y="2027" data-go="14">Fev</button><button class="mtab" data-y="2027" data-go="15">Mar</button><button class="mtab" data-y="2027" data-go="16">Abr</button><button class="mtab" data-y="2027" data-go="17">Mai</button><button class="mtab" data-y="2027" data-go="18">Jun</button><button class="mtab" data-y="2027" data-go="19">Jul</button><button class="mtab" data-y="2027" data-go="20">Ago</button><button class="mtab" data-y="2027" data-go="21">Set</button><button class="mtab" data-y="2027" data-go="22">Out</button><button class="mtab" data-y="2027" data-go="23">Nov</button><button class="mtab" data-y="2027" data-go="24">Dez</button></div>
     <button class="arrow" data-arrow="1" aria-label="próximo">›</button>
   </div>
 </nav>
@@ -1309,10 +1315,17 @@ body.apr-team .apr-add{display:inline-flex}
     cur=Math.max(1,Math.min(NM,n));
     months.forEach(function(s){s.classList.toggle('on', +s.dataset.month===cur);});
     tabs.forEach(function(t){t.classList.toggle('on', +t.dataset.go===cur);});
+    var yy=((CAL[cur-1]||{}).ym||'').slice(0,4);
+    tabs.forEach(function(t){t.hidden=(t.dataset.y!==yy);});
+    var yl=document.querySelector('.ysw .ylab'); if(yl)yl.textContent=yy;
+    document.querySelectorAll('[data-yr]').forEach(function(b){ var k=cur+12*(+b.dataset.yr); b.disabled=(k<1||k>NM); });
     if(typeof renderLogTable==='function')renderLogTable();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.go);});});
+  document.querySelectorAll('[data-yr]').forEach(function(b){
+    b.addEventListener('click',function(){ var k=cur+12*(+b.dataset.yr); if(k<1||k>NM)return; var y=CAL[k-1].ym.slice(0,4); if(inYear&&CAL[tIdx].ym.slice(0,4)===y){show(tIdx+1);return;} for(var i=0;i<NM;i++){ if(CAL[i].ym.slice(0,4)===y){show(i+1);return;} } });
+  });
   document.querySelectorAll('[data-arrow]').forEach(function(a){
     a.addEventListener('click',function(){show(cur+(+a.dataset.arrow));});
   });
