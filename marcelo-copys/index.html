@@ -197,7 +197,6 @@ function ver(d,h){
     ? `<video src="${esc(cl)}" controls preload="metadata" playsinline></video><div><p>Vídeo do clone pronto pra edição.</p><br><a class="bt v" href="${esc(cl)}" download>↓ Baixar clone</a></div>`
     : `<div class="ph">Clone<br>ainda não gerado</div><div><p>Quando o clone for gerado, ele aparece aqui pra baixar.</p></div>`) + `</div></section>`;
   if(c){
-    if(c.tarjas.length) x += `<section><div class="rot">Tarja</div><div class="tarja">${c.tarjas.map(t=>`<div>${esc(t.replace(" / "," "))}</div>`).join("")}</div></section>`;
     const pars = c.fala.split(/\n\n+/);
     x += `<section><div class="rot">Fala</div><div class="fala" id="gFala">${pars.map((p,i)=>`<p${/^Eu sou Marcelo Telles/.test(p)?' class="fecho"':''}>${esc(p)}</p>`).join("")}</div></section>`;
   } else x += `<section><div class="rot">Copy</div><div class="vz">A copy deste dia ainda não está na plataforma.</div></section>`;
