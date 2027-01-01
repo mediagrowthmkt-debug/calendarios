@@ -210,10 +210,7 @@ function ver(d,h){
     : `<div class="ph">Clone<br>ainda não gerado</div><div><p>Quando o clone for gerado, ele aparece aqui pra baixar.</p></div>`) + `</div></section>`;
   const cs = (E.cenas||[]).slice().sort((a,b)=>(a.tipo==="doc")-(b.tipo==="doc"));
   x += `<section><div class="rot">Cenas</div>` + (cs.length
-    ? `<div class="cenas-top"><p>${cs.length} arquivos · ${mb(E.zip.size)} · qualidade original</p><a class="bt v" href="${esc(E.zip.url)}" download>↓ Baixar todas as cenas</a></div><div class="grade">` +
-      cs.map(f=> f.thumb
-        ? `<a class="cena" href="${esc(f.orig||f.url)}" ${f.orig?`data-n="${esc(f.name)}" onclick="baixar(event,this)"`:"download"} title="${esc(f.name)}"><img src="${esc(f.thumb)}" loading="lazy" alt=""><span class="tp">${f.tipo==="video"?"vídeo":"foto"}</span><span class="dl">↓</span></a>`
-        : `<a class="cena doc" href="${esc(f.url)}" download title="${esc(f.name)}">${esc(f.name)}</a>`).join("") + `</div>`
+    ? `<div class="cenas-top"><p>${cs.length} arquivos · ${mb(E.zip.size)} · qualidade original</p><a class="bt v" href="${esc(E.zip.url)}" download>↓ Baixar todas as cenas</a></div>`
     : `<div class="vz">As cenas deste dia ainda não foram separadas.</div>`) + `</section>`;
   if(c){
     const pars = c.fala.split(/\n\n+/);
