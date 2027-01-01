@@ -29,7 +29,7 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 60px}
 .data strong{font-family:Anton,sans-serif;font-weight:400;font-size:24px}
 .data span{font-size:12px;color:var(--cinza)}
 .data.hoje strong{color:var(--verde)}
-.slot{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.35;cursor:pointer;padding:8px 10px;margin:-8px -10px;border-radius:8px;transition:background .15s}
+.slot{user-select:none;display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.35;cursor:pointer;padding:8px 10px;margin:-8px -10px;border-radius:8px;transition:background .15s}
 .slot:hover{background:#fff}
 .slot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .slot i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}
@@ -45,33 +45,49 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 60px}
 .legenda{display:flex;gap:18px;justify-content:center;font-size:12px;color:var(--cinza);padding-top:28px}
 .legenda span{display:flex;align-items:center;gap:6px}
 .legenda i{width:8px;height:8px;border-radius:50%;display:inline-block}
-dialog{margin:auto;border:none;border-radius:14px;padding:0;width:min(460px,92vw);box-shadow:0 20px 60px rgba(6,25,43,.25)}
-dialog::backdrop{background:rgba(6,25,43,.45)}
-.dh{padding:20px 24px 0;font-family:Anton,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
-.db{padding:16px 24px;display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--cinza)}
-input,textarea{font:inherit;font-size:15px;color:var(--azul);border:1px solid var(--linha);border-radius:8px;padding:10px 12px}
-textarea{min-height:70px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--verde);border-color:transparent}
-.ests{display:flex;gap:8px;flex-wrap:wrap}
-.ests button{font:inherit;font-size:13px;border:1px solid var(--linha);background:#fff;color:var(--azul);border-radius:20px;padding:6px 14px;cursor:pointer}
-.ests button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+/* gaveta */
+.veu{position:fixed;inset:0;background:rgba(6,25,43,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.veu.on{opacity:1;pointer-events:auto}
+.gav{position:fixed;top:0;right:0;height:100%;width:min(560px,100vw);background:#fff;z-index:21;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(6,25,43,.2)}
+.gav.on{transform:none}
+.gtop{background:var(--azul);color:#fff;padding:22px 28px 24px;position:relative}
+.gdata{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#B8C2CC;display:flex;align-items:center;gap:10px}
+.gdata .st{font-size:11px;letter-spacing:.5px;text-transform:none;font-weight:600;padding:3px 10px;border-radius:20px}
+.st.pronta{background:var(--verde);color:var(--azul)}.st.revisar{border:1px solid var(--verde);color:var(--verde)}.st.escrita{background:rgba(255,255,255,.12);color:#fff}
+.gtit{font-family:Anton,sans-serif;font-weight:400;font-size:34px;line-height:1.05;text-transform:uppercase;letter-spacing:.5px;margin-top:10px;padding-right:40px}
+.gx{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
+.gx:hover{background:rgba(255,255,255,.2)}
+.gcorpo{flex:1;overflow:auto;padding:26px 28px 30px;display:grid;gap:26px;align-content:start}
+.rot{font-size:11px;font-weight:600;color:var(--cinza);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.clone{display:flex;gap:18px;align-items:center}
+.clone video{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--azul);flex:none}
+.clone .ph{width:150px;aspect-ratio:9/16;border-radius:12px;background:var(--fundo);border:1px dashed #C9D1D9;flex:none;display:flex;align-items:center;justify-content:center;color:#A7B0BA;font-size:12px;text-align:center;padding:10px}
+.clone p{font-size:14px;color:var(--cinza);line-height:1.5}
+.bt{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none}
+.bt.v{background:var(--verde);color:var(--azul)}
+.bt.l{background:var(--fundo);color:var(--azul)}
+.bt.l:hover{background:#E8ECF0}
+.tarja{display:grid;gap:8px}
+.tarja div{font-family:Anton,sans-serif;font-size:17px;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:var(--preto);padding:8px 14px;border-left:5px solid #D62828;line-height:1.2}
+.tarja div+div{background:transparent;color:var(--cinza);border-left-color:var(--linha);font-size:15px;padding:4px 14px}
+.fala{font-size:16px;line-height:1.7;color:var(--preto)}
+.fala p+p{margin-top:14px}
+.fala p.fecho{color:var(--cinza);font-size:14px}
+.vz{font-size:14px;color:var(--cinza);background:var(--fundo);border-radius:10px;padding:18px;text-align:center}
+.grod{border-top:1px solid var(--linha);padding:14px 28px;display:flex;gap:10px;align-items:center}
+.grod .esp{flex:1}
+.lnk{font:inherit;font-size:13px;color:var(--cinza);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ed{display:grid;gap:12px}
+.ed input[type=text]{font:inherit;font-size:16px;color:var(--azul);border:1px solid var(--linha);border-radius:10px;padding:12px 14px;width:100%}
+.ed input:focus{outline:2px solid var(--verde);border-color:transparent}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.chk input{width:18px;height:18px;accent-color:var(--verde)}
+.erro{color:#b00020;font-size:13px;min-height:16px}
 .links a{display:block;font-size:13px;color:var(--azul);margin-top:4px}
-.acoes{display:flex;gap:8px;justify-content:flex-end;padding:0 24px 20px}
-.btn{font:inherit;font-size:14px;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer}
-.b1{background:var(--verde);color:var(--azul)}
-.b2{background:transparent;color:var(--cinza)}
-.ver{width:min(620px,94vw)}
-.ver .db{max-height:72vh;overflow:auto;outline:none}
-.ver .db:focus{outline:none}
-.tarjas{display:grid;gap:6px}
-.tarjas div{font-family:Anton,sans-serif;font-size:15px;letter-spacing:.4px;background:var(--azul);color:#fff;padding:6px 10px;border-left:4px solid #C8102E;border-radius:4px}
-.fala{font-size:15px;line-height:1.6;white-space:pre-wrap;color:var(--preto)}
-.sec{font-size:11px;font-weight:600;color:var(--cinza);letter-spacing:1.2px;text-transform:uppercase}
-.clone video{width:100%;max-height:360px;border-radius:10px;background:#000}
-.clone .sem{font-size:14px;color:var(--cinza);background:#fff;border:1px dashed var(--linha);border-radius:10px;padding:16px;text-align:center}
-.bx{display:inline-block;margin-top:8px;background:var(--verde);color:var(--azul);font-weight:600;font-size:14px;text-decoration:none;border-radius:8px;padding:10px 16px}
 @media(max-width:640px){
+  .gtop{padding:18px 20px 20px}.gtit{font-size:28px}.gcorpo{padding:22px 20px 26px}.grod{padding:12px 20px}
+  .clone video,.clone .ph{width:120px}
   .topo{padding:22px 18px 18px}.topo h1{font-size:26px}.prog strong{font-size:22px}
   main,.barra{padding-left:18px;padding-right:18px}
   .cab{display:none}
@@ -101,33 +117,16 @@ input:focus,textarea:focus{outline:2px solid var(--verde);border-color:transpare
   <div class="aviso" id="aviso"></div>
 </main>
 
-<dialog id="dlgVer" class="ver">
-  <div class="dh" id="vTit"></div>
-  <div class="db">
-    <div id="vCorpo"></div>
+<div class="veu" id="veu" onclick="fechar()"></div>
+<aside class="gav" id="gav" aria-hidden="true">
+  <div class="gtop">
+    <div class="gdata"><span id="gData"></span><span class="st" id="gSt"></span></div>
+    <div class="gtit" id="gTit"></div>
+    <button class="gx" onclick="fechar()" aria-label="Fechar">×</button>
   </div>
-  <div class="acoes"><button class="btn b2" id="bEditar">Editar</button><button class="btn b2" id="bCopiar" onclick="copiar()">Copiar</button><button class="btn b1" onclick="dlgVer.close()">Fechar</button></div>
-</dialog>
-
-<dialog id="dlg">
-  <div class="dh" id="dTit"></div>
-  <div class="db">
-    <label>Tema (palavra-chave)<input id="fTitulo" maxlength="60" placeholder="Ex.: Polvo que muda de cor"></label>
-    <label class="chk"><input type="checkbox" id="fPronta">Pronta pra gravar</label>
-    <div class="links" id="fLinks"></div>
-    <div class="erro" id="fErro"></div>
-  </div>
-  <div class="acoes"><button class="btn b2" onclick="dlg.close()">Cancelar</button><button class="btn b1" id="bSalvar" onclick="salvar()">Salvar</button></div>
-</dialog>
-
-<dialog id="dlgLogin">
-  <div class="dh">Entrar</div>
-  <div class="db">
-    <label>Senha do time (a mesma do calendário)<input id="fSenha" type="password" autocomplete="current-password"></label>
-    <div class="erro" id="lErro"></div>
-  </div>
-  <div class="acoes"><button class="btn b2" onclick="dlgLogin.close()">Cancelar</button><button class="btn b1" onclick="entrar()">Entrar</button></div>
-</dialog>
+  <div class="gcorpo" id="gCorpo"></div>
+  <div class="grod" id="gRod"></div>
+</aside>
 
 <script>
 const CFG = {"mes": "2027-01", "slug": "marcelo", "api": "https://mediagrowth.com.br/calendario-api", "chaves": {"7016": {"chave": "Poraquê", "orig": "Copy de reels (tema viral do @brasiljumbos, 2.016.620 curtidas): Poraquê, o choque do peixe elétrico ouvido numa caixinha de som. Copy espelho a escrever, com tarja vermelha."}, "7017": {"chave": "Super El Niño", "orig": "Copy de reels (HYPE, Super El Niño no pico, viral 165.906 curtidas @biologohenrique): o que muda no nosso verão"}, "7027": {"chave": "Golfinho com nome", "orig": "Texto do vídeo curto do Instagram do golfinho que dá nome ao filhote: pronto"}, "7018": {"chave": "Elefante-marinho no Rio", "orig": "Copy de reels (HYPE, notícia 23 a 27/12): elefante-marinho que passou o Natal em Maricá e Niterói"}, "7028": {"chave": "Boto pescador", "orig": "Copy de reels (Mariah R7, já adaptada): Boto e pescador caçam juntos há 100 anos"}, "7019": {"chave": "Tubarão come gente?", "orig": "Copy de reels (HYPE, viral 42.888 curtidas @biologohenrique): tubarão come gente? O número real"}, "7029": {"chave": "Sono depois da praia", "orig": "Copy de reels (Mariah R19, já adaptada): Não foi cansaço que te fez dormir depois da praia"}, "7020": {"chave": "Tartaruga x água-viva", "orig": "Copy de reels (HYPE, viral 16.276 curtidas @jacintashackleton): a tartaruga que come as águas-vivas da praia"}, "7021": {"chave": "Pesca com explosivo", "orig": "Copy de reels (tema viral do @brasiljumbos, 150.072 curtidas): Pesca com explosivo, o que a bomba faz no fundo d'água. Copy espelho a escrever, com tarja vermelha."}, "7030": {"chave": "Jubarte x orcas", "orig": "Copy de reels (Mariah R6, já adaptada): A jubarte que persegue orcas pra salvar outros"}, "7022": {"chave": "Moreia-verde", "orig": "Copy de reels (tema viral do @brasiljumbos, 144.705 curtidas): Moreia-verde, a mordida que não solta o anzol. Copy espelho a escrever, com tarja vermelha."}, "7031": {"chave": "56% debaixo d'água", "orig": "Copy de reels (Mariah R11, já adaptada): 56% do tempo debaixo d'água"}, "7032": {"chave": "Araus no penhasco", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 1.454.059 curtidas): Araus pulam do penhasco antes de saber voar"}, "7033": {"chave": "Sal do mar na pele", "orig": "Copy de reels (Mariah R20, já adaptada): 15 minutos no sal do mar mudaram a pele"}, "7034": {"chave": "Ovos na boca", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 387.299 curtidas): O peixe que choca os ovos na boca"}, "7035": {"chave": "Água-viva imortal", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 524.496 curtidas): Água-viva imortal, volta a ser jovem"}, "7036": {"chave": "4.000 km sem GPS", "orig": "Copy de reels (Mariah R12, já adaptada): 4.000 km de oceano sem bússola e sem GPS"}, "7037": {"chave": "Narinas da baleia", "orig": "Copy de reels (tema viral do @yagostephano, 117.571 curtidas): As narinas da baleia"}, "7038": {"chave": "Boto-rosa ou tucuxi?", "orig": "Copy de reels (tema viral do @danibaleia, 119.325 curtidas): Boto-cor-de-rosa ou tucuxi?"}, "7039": {"chave": "Tartaruga volta pra casa", "orig": "Copy de reels (Mariah R8, já adaptada): Ela volta pra praia onde nasceu (tartaruga)"}, "7040": {"chave": "Canto da jubarte", "orig": "Copy de reels (tema viral do @jacintashackleton, 145.654 curtidas): O canto da jubarte"}, "7047": {"chave": "Pinguim que abandona", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 223.762 curtidas): O pinguim que abandona a colônia e nunca volta"}, "7042": {"chave": "Chão balançando", "orig": "Copy de reels (Mariah R15, já adaptada): O chão ainda está balançando depois do mar?"}, "7043": {"chave": "31 espécies novas", "orig": "Copy de reels (tema viral do @deepandscary, 46.371 curtidas): 31 espécies novas no fundo do mar do Brasil (ângulo novo)"}, "7048": {"chave": "Peixe-espada x submarino", "orig": "Copy de reels (tema viral do @zackdfilms, 121.035 curtidas): O peixe-espada que atacou um submarino"}, "7044": {"chave": "Mergulho depois dos 70", "orig": "Copy de reels (Mariah R14, já adaptada): Elas mergulham depois dos 70"}, "7049": {"chave": "Choco hipnotizador", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 322.335 curtidas): O choco que hipnotiza a presa com ondas de cor (ângulo novo)"}, "7045": {"chave": "Areia fofa queima", "orig": "Copy de reels (Mariah R16, já adaptada): Areia fofa queima até 2,5x mais"}, "7041": {"chave": "Tartaruga sem nadadeira", "orig": "Copy de reels (tema viral do @jacintashackleton, 443.859 curtidas): Tartaruga sobrevive sem nadadeira há 50 milhões de anos (ângulo novo)"}, "7050": {"chave": "Maiores tubarões", "orig": "Copy de reels (tema viral do @curiosacami, 78.381 curtidas): Os 10 maiores tubarões do mundo"}, "7051": {"chave": "Cocô de pinguim", "orig": "Copy de reels (tema viral do @naturalhabitatshorts, 231.672 curtidas): Pinguim faz cocô a cada 20 minutos"}}, "revisar": [7017, 7018, 7019, 7020, 7021, 7030, 7031, 7032, 7036, 7047, 7043, 7049, 7050, 7051], "copys": {"2027-01-01": {"titulo": "Poraquê: o choque que dá pra ouvir", "tarjas": ["ESSE PEIXE DÁ CHOQUE / E DÁ PRA OUVIR", "ATÉ 860 VOLTS / DENTRO DE UM RIO", "NÃO É ENGUIA / E NÃO É LENDA"], "fala": "Escuta esse barulho. Isso não é defeito na caixa de som. Isso é o choque de um peixe.\n\nMuita gente ainda não acredita que peixe dá choque. Então alguém ligou uma caixinha de som na pilha, colocou um cabo dentro da água e deixou a eletricidade do poraquê virar som. Repara: cada estalo é uma descarga.\n\nO poraquê vive nos rios da Amazônia. E a primeira coisa que quase todo mundo erra: ele não é enguia. Parece, mas é parente dos peixes-faca e dos bagres.\n\nO corpo dele é praticamente uma bateria. Quase todo o comprimento é ocupado por órgãos elétricos, milhares de células empilhadas que disparam ao mesmo tempo. Em 2019, cientistas descreveram uma espécie nova de poraquê, e mediram uma descarga de até 860 volts. É a maior já registrada em um animal.\n\nManda pra quem ainda não acredita que peixe dá choque.\n\n\"Ah, Marcelo, mas ele usa isso pra quê?\" Pra três coisas: choque fraco pra se localizar na água escura, choque forte pra paralisar a presa e choque forte pra se defender.\n\nE tem mais um detalhe que pouca gente sabe: ele respira ar. Precisa subir à superfície pra respirar, senão se afoga.\n\nOu seja: se você vir um desses no rio, admira de longe.\n\nEu sou Marcelo Telles, oceanógrafo, e a minha missão é reconectar as pessoas com o mar. Se esse tipo de conteúdo te interessa, me segue nesse perfil, porque todos os dias eu te mostro um segredo do oceano."}}, "clones": {}, "snapshot": [{"id": 7016, "slug": "marcelo", "day": "2027-01-01", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @brasiljumbos, 2.016.620 curtidas): Poraquê, o choque do peixe elétrico ouvido numa caixinha de som. Copy espelho a escrever, com tarja vermelha.", "arquivos": [{"name": "Vídeo de referência @brasiljumbos", "url": "https://www.instagram.com/reel/DSp22AjDcYR/"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:23-03:00", "updated_at": "2026-12-30T12:03:23-03:00"}, {"id": 7017, "slug": "marcelo", "day": "2027-01-02", "categoria": "Copy", "titulo": "Copy de reels (HYPE, Super El Niño no pico, viral 165.906 curtidas @biologohenrique): o que muda no nosso verão", "arquivos": [{"name": "Viral de referência @biologohenrique", "url": "https://www.instagram.com/reel/DhnEiIUsrV-/"}, {"name": "Notícia OMM (Correio Braziliense)", "url": "https://www.correiobraziliense.com.br/brasil/2026/12/7558449-prepare-se-el-nino-vai-atingir-pico-de-intensidade-em-janeiro.html"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:24-03:00", "updated_at": "2027-01-01T15:53:38-03:00"}, {"id": 7027, "slug": "marcelo", "day": "2027-01-03", "categoria": "Copy", "titulo": "Texto do vídeo curto do Instagram do golfinho que dá nome ao filhote: pronto", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": true, "concluido_em": "2027-01-01T13:58:56.948855Z", "created_at": "2026-12-30T14:39:22-03:00", "updated_at": "2027-01-01T10:58:56-03:00"}, {"id": 7018, "slug": "marcelo", "day": "2027-01-04", "categoria": "Copy", "titulo": "Copy de reels (HYPE, notícia 23 a 27/12): elefante-marinho que passou o Natal em Maricá e Niterói", "arquivos": [{"name": "Notícia Jornal Daki", "url": "https://www.jornaldaki.com.br/elefante-marinho-retorna-ao-oceano-ap%C3%B3s-percorrer-praias-de-maric%C3%A1-e-niter%C3%B3i"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:25-03:00", "updated_at": "2027-01-01T15:53:38-03:00"}, {"id": 7028, "slug": "marcelo", "day": "2027-01-05", "categoria": "Copy", "titulo": "Copy de reels (Mariah R7, já adaptada): Boto e pescador caçam juntos há 100 anos", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:23-03:00", "updated_at": "2026-12-30T14:39:23-03:00"}, {"id": 7019, "slug": "marcelo", "day": "2027-01-06", "categoria": "Copy", "titulo": "Copy de reels (HYPE, viral 42.888 curtidas @biologohenrique): tubarão come gente? O número real", "arquivos": [{"name": "Viral de referência @biologohenrique", "url": "https://www.instagram.com/reel/DhbLeJLuXMn/"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:25-03:00", "updated_at": "2027-01-01T15:53:38-03:00"}, {"id": 7029, "slug": "marcelo", "day": "2027-01-07", "categoria": "Copy", "titulo": "Copy de reels (Mariah R19, já adaptada): Não foi cansaço que te fez dormir depois da praia", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:24-03:00", "updated_at": "2026-12-30T14:39:24-03:00"}, {"id": 7020, "slug": "marcelo", "day": "2027-01-08", "categoria": "Copy", "titulo": "Copy de reels (HYPE, viral 16.276 curtidas @jacintashackleton): a tartaruga que come as águas-vivas da praia", "arquivos": [{"name": "Viral de referência @jacintashackleton", "url": "https://www.instagram.com/p/DhKipmJH0XE/"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:26-03:00", "updated_at": "2027-01-01T15:53:38-03:00"}, {"id": 7021, "slug": "marcelo", "day": "2027-01-09", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @brasiljumbos, 150.072 curtidas): Pesca com explosivo, o que a bomba faz no fundo d'água. Copy espelho a escrever, com tarja vermelha.", "arquivos": [{"name": "Vídeo de referência @brasiljumbos", "url": "https://www.instagram.com/reel/DeCrLHipbWh/"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:27-03:00", "updated_at": "2026-12-30T12:03:27-03:00"}, {"id": 7030, "slug": "marcelo", "day": "2027-01-10", "categoria": "Copy", "titulo": "Copy de reels (Mariah R6, já adaptada): A jubarte que persegue orcas pra salvar outros", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:25-03:00", "updated_at": "2026-12-30T14:39:25-03:00"}, {"id": 7022, "slug": "marcelo", "day": "2027-01-11", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @brasiljumbos, 144.705 curtidas): Moreia-verde, a mordida que não solta o anzol. Copy espelho a escrever, com tarja vermelha.", "arquivos": [{"name": "Vídeo de referência @brasiljumbos", "url": "https://www.instagram.com/reel/DZbBaH0JvSm/"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T12:03:27-03:00", "updated_at": "2026-12-30T12:03:27-03:00"}, {"id": 7031, "slug": "marcelo", "day": "2027-01-12", "categoria": "Copy", "titulo": "Copy de reels (Mariah R11, já adaptada): 56% do tempo debaixo d'água", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:25-03:00", "updated_at": "2026-12-30T14:39:25-03:00"}, {"id": 7032, "slug": "marcelo", "day": "2027-01-13", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 1.454.059 curtidas): Araus pulam do penhasco antes de saber voar", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:26-03:00", "updated_at": "2026-12-30T14:39:26-03:00"}, {"id": 7033, "slug": "marcelo", "day": "2027-01-14", "categoria": "Copy", "titulo": "Copy de reels (Mariah R20, já adaptada): 15 minutos no sal do mar mudaram a pele", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:27-03:00", "updated_at": "2026-12-30T14:39:27-03:00"}, {"id": 7034, "slug": "marcelo", "day": "2027-01-15", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 387.299 curtidas): O peixe que choca os ovos na boca", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:28-03:00", "updated_at": "2026-12-30T14:39:28-03:00"}, {"id": 7035, "slug": "marcelo", "day": "2027-01-16", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 524.496 curtidas): Água-viva imortal, volta a ser jovem", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:29-03:00", "updated_at": "2026-12-30T14:39:29-03:00"}, {"id": 7036, "slug": "marcelo", "day": "2027-01-17", "categoria": "Copy", "titulo": "Copy de reels (Mariah R12, já adaptada): 4.000 km de oceano sem bússola e sem GPS", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:29-03:00", "updated_at": "2026-12-30T14:39:29-03:00"}, {"id": 7037, "slug": "marcelo", "day": "2027-01-18", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @yagostephano, 117.571 curtidas): As narinas da baleia", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:30-03:00", "updated_at": "2026-12-30T14:39:30-03:00"}, {"id": 7038, "slug": "marcelo", "day": "2027-01-19", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @danibaleia, 119.325 curtidas): Boto-cor-de-rosa ou tucuxi?", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:31-03:00", "updated_at": "2026-12-30T14:39:31-03:00"}, {"id": 7039, "slug": "marcelo", "day": "2027-01-20", "categoria": "Copy", "titulo": "Copy de reels (Mariah R8, já adaptada): Ela volta pra praia onde nasceu (tartaruga)", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:32-03:00", "updated_at": "2026-12-30T14:39:32-03:00"}, {"id": 7040, "slug": "marcelo", "day": "2027-01-21", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @jacintashackleton, 145.654 curtidas): O canto da jubarte", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:33-03:00", "updated_at": "2026-12-30T14:39:33-03:00"}, {"id": 7047, "slug": "marcelo", "day": "2027-01-22", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 223.762 curtidas): O pinguim que abandona a colônia e nunca volta", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:43:22-03:00", "updated_at": "2026-12-30T14:43:22-03:00"}, {"id": 7042, "slug": "marcelo", "day": "2027-01-23", "categoria": "Copy", "titulo": "Copy de reels (Mariah R15, já adaptada): O chão ainda está balançando depois do mar?", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:34-03:00", "updated_at": "2026-12-30T14:39:34-03:00"}, {"id": 7043, "slug": "marcelo", "day": "2027-01-24", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @deepandscary, 46.371 curtidas): 31 espécies novas no fundo do mar do Brasil (ângulo novo)", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:35-03:00", "updated_at": "2026-12-30T14:39:35-03:00"}, {"id": 7048, "slug": "marcelo", "day": "2027-01-25", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @zackdfilms, 121.035 curtidas): O peixe-espada que atacou um submarino", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:43:23-03:00", "updated_at": "2026-12-30T14:43:23-03:00"}, {"id": 7044, "slug": "marcelo", "day": "2027-01-26", "categoria": "Copy", "titulo": "Copy de reels (Mariah R14, já adaptada): Elas mergulham depois dos 70", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:36-03:00", "updated_at": "2026-12-30T14:39:36-03:00"}, {"id": 7049, "slug": "marcelo", "day": "2027-01-27", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 322.335 curtidas): O choco que hipnotiza a presa com ondas de cor (ângulo novo)", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:43:24-03:00", "updated_at": "2026-12-30T14:43:24-03:00"}, {"id": 7045, "slug": "marcelo", "day": "2027-01-28", "categoria": "Copy", "titulo": "Copy de reels (Mariah R16, já adaptada): Areia fofa queima até 2,5x mais", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:37-03:00", "updated_at": "2026-12-30T14:39:37-03:00"}, {"id": 7041, "slug": "marcelo", "day": "2027-01-29", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @jacintashackleton, 443.859 curtidas): Tartaruga sobrevive sem nadadeira há 50 milhões de anos (ângulo novo)", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:39:33-03:00", "updated_at": "2026-12-30T14:39:33-03:00"}, {"id": 7050, "slug": "marcelo", "day": "2027-01-30", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @curiosacami, 78.381 curtidas): Os 10 maiores tubarões do mundo", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:43:24-03:00", "updated_at": "2026-12-30T14:43:24-03:00"}, {"id": 7051, "slug": "marcelo", "day": "2027-01-31", "categoria": "Copy", "titulo": "Copy de reels (tema viral do @naturalhabitatshorts, 231.672 curtidas): Pinguim faz cocô a cada 20 minutos", "arquivos": [{"name": "Perfil", "url": "https://instagram.com/marcelodtelles"}], "color": null, "concluido": false, "concluido_em": null, "created_at": "2026-12-30T14:43:25-03:00", "updated_at": "2026-12-30T14:43:25-03:00"}]};
@@ -139,7 +138,7 @@ const NDIAS = new Date(A, M, 0).getDate();
 const CAT = {"12h":"Copy","18h":"Copy 18h"};
 document.getElementById("mesNome").textContent = MESES[M-1];
 const hoje = new Date().toISOString().slice(0,10);
-let ROWS = CFG.snapshot, atual = null, depoisLogin = null;
+let ROWS = CFG.snapshot;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dia = n => `${CFG.mes}-${String(n).padStart(2,"0")}`;
 
@@ -150,7 +149,7 @@ function status(r){ return r.concluido ? "pronta" : (CFG.revisar.includes(r.id) 
 
 function slotHTML(d,h){
   const r = rowDe(d,h);
-  if(!r) return `<div class="slot vazio" data-h="${h}" onclick="abrir('${d}','${h}')">+ definir</div>`;
+  if(!r) return `<div class="slot vazio" data-h="${h}" onclick="editar('${d}','${h}')">+ definir</div>`;
   return `<div class="slot" data-h="${h}" title="${esc(r.titulo)}" onclick="ver('${d}','${h}')"><i class="s-${status(r)}"></i><span>${esc(nome(r))}</span></div>`;
 }
 function render(){
@@ -179,53 +178,73 @@ function cloneDe(d,r){
   const a = ((r&&r.arquivos)||[]).find(l=>/clone/i.test(l.name||"") && l.url);
   return a ? a.url : (CFG.clones[d] || null);
 }
+const ROT_ST = {pronta:"Pronta pra gravar", revisar:"Revisar", escrita:"Escrita"};
+let G = null;
+function cab(d,h,r){
+  const dt = new Date(d+"T12:00:00");
+  gData.textContent = `${SEM[dt.getDay()]} ${String(dt.getDate()).padStart(2,"0")} · ${h}`;
+  if(r){ const s=status(r); gSt.className="st "+s; gSt.textContent=ROT_ST[s]; gSt.style.display=""; } else gSt.style.display="none";
+  gTit.textContent = r ? nome(r) : "Nova copy";
+}
+function abrirGav(){ gav.classList.add("on"); veu.classList.add("on"); gav.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+function fechar(){ gav.classList.remove("on"); veu.classList.remove("on"); gav.setAttribute("aria-hidden","true"); document.body.style.overflow=""; gCorpo.querySelectorAll("video").forEach(v=>v.pause()); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") fechar(); });
 function ver(d,h){
-  const r = rowDe(d,h); if(!r){ abrir(d,h); return; }
-  const dt = new Date(d+"T12:00:00"), c = h==="12h" ? CFG.copys[d] : null, cl = h==="12h" ? cloneDe(d,r) : null;
-  vTit.textContent = `${SEM[dt.getDay()]} ${String(dt.getDate()).padStart(2,"0")} · ${h} · ${nome(r)}`;
-  let x = `<div class="sec">Clone do Marcelo</div><div class="clone">` + (cl
-     ? `<video src="${esc(cl)}" controls preload="metadata"></video><br><a class="bx" href="${esc(cl)}" download>Baixar clone</a>`
-     : `<div class="sem">Clone ainda não gerado.</div>`) + `</div>`;
+  const r = rowDe(d,h); if(!r){ editar(d,h); return; }
+  G = {d,h}; cab(d,h,r);
+  const c = h==="12h" ? CFG.copys[d] : null, cl = cloneDe(d,r);
+  let x = `<section><div class="rot">Clone do Marcelo</div><div class="clone">` + (cl
+    ? `<video src="${esc(cl)}" controls preload="metadata" playsinline></video><div><p>Vídeo do clone pronto pra edição.</p><br><a class="bt v" href="${esc(cl)}" download>↓ Baixar clone</a></div>`
+    : `<div class="ph">Clone<br>ainda não gerado</div><div><p>Quando o clone for gerado, ele aparece aqui pra baixar.</p></div>`) + `</div></section>`;
   if(c){
-    if(c.tarjas.length) x += `<div class="sec">Tarja</div><div class="tarjas">${c.tarjas.map(t=>`<div>${esc(t)}</div>`).join("")}</div>`;
-    x += `<div class="sec">Fala</div><div class="fala" id="vFala">${esc(c.fala)}</div>`;
-  } else x += `<div class="sec">Copy</div><div class="clone"><div class="sem">Copy ainda não ligada à plataforma.</div></div>`;
-  vCorpo.innerHTML = x; vCorpo.style.display="grid"; vCorpo.style.gap="12px";
-  bCopiar.style.display = c ? "" : "none";
-  bEditar.onclick = ()=>{ dlgVer.close(); abrir(d,h); };
-  dlgVer.showModal();
+    if(c.tarjas.length) x += `<section><div class="rot">Tarja</div><div class="tarja">${c.tarjas.map(t=>`<div>${esc(t.replace(" / "," "))}</div>`).join("")}</div></section>`;
+    const pars = c.fala.split(/\n\n+/);
+    x += `<section><div class="rot">Fala</div><div class="fala" id="gFala">${pars.map((p,i)=>`<p${/^Eu sou Marcelo Telles/.test(p)?' class="fecho"':''}>${esc(p)}</p>`).join("")}</div></section>`;
+  } else x += `<section><div class="rot">Copy</div><div class="vz">A copy deste dia ainda não está na plataforma.</div></section>`;
+  gCorpo.innerHTML = x;
+  gRod.innerHTML = (c ? `<button class="bt v" id="bCop" onclick="copiar()">Copiar fala</button>` : "") + `<span class="esp"></span><button class="lnk" onclick="editar('${d}','${h}')">Editar tema</button>`;
+  abrirGav(); gCorpo.scrollTop = 0;
 }
-async function copiar(){ try{ await navigator.clipboard.writeText(vFala.textContent); bCopiar.textContent="Copiada"; setTimeout(()=>bCopiar.textContent="Copiar",1500);}catch(e){} }
-function abrir(d,h){
-  if(!token()){ depoisLogin = ()=>abrir(d,h); fSenha.value=""; lErro.textContent=""; dlgLogin.showModal(); return; }
-  atual = {d,h}; const r = rowDe(d,h); const dt = new Date(d+"T12:00:00");
-  dTit.textContent = `${SEM[dt.getDay()]} ${String(dt.getDate()).padStart(2,"0")} · ${h}`;
-  fTitulo.value = r ? nome(r) : ""; fPronta.checked = !!(r && r.concluido); fErro.textContent = "";
-  fLinks.innerHTML = ((r&&r.arquivos)||[]).map(l=>`<a href="${esc(l.url)}" target="_blank">↗ ${esc(l.name||"link")}</a>`).join("");
-  dlg.showModal(); fTitulo.focus();
+async function copiar(){ try{ await navigator.clipboard.writeText([...gFala.querySelectorAll("p")].map(p=>p.textContent).join("\n\n")); bCop.textContent="Copiada ✓"; setTimeout(()=>{ if(window.bCop) bCop.textContent="Copiar fala"; },1600);}catch(e){} }
+function editar(d,h){
+  G = {d,h}; const r = rowDe(d,h); cab(d,h,r);
+  if(!token()){
+    gCorpo.innerHTML = `<section class="ed"><div class="rot">Entrar</div><form id="fLog" onsubmit="entrar(event)" class="ed" autocomplete="on">
+      <input type="text" name="username" value="time" autocomplete="username" hidden>
+      <label class="rot" style="margin:0">Senha do time (a mesma do calendário)</label>
+      <input type="password" id="fSenha" autocomplete="current-password" style="font:inherit;font-size:16px;border:1px solid var(--linha);border-radius:10px;padding:12px 14px">
+      <div class="erro" id="lErro"></div></form></section>`;
+    gRod.innerHTML = `<button class="bt l" onclick="${r?`ver('${d}','${h}')`:`fechar()`}">Voltar</button><span class="esp"></span><button class="bt v" onclick="entrar()">Entrar</button>`;
+    abrirGav(); fSenha.focus(); return;
+  }
+  gCorpo.innerHTML = `<section class="ed"><div class="rot">Tema (palavra-chave)</div>
+    <input type="text" id="fTema" name="tema-copy-marcelo" maxlength="60" autocomplete="off" data-lpignore="true" data-1p-ignore placeholder="Ex.: Polvo que muda de cor" value="${r?esc(nome(r)):""}">
+    <label class="chk"><input type="checkbox" id="fPronta" ${r&&r.concluido?"checked":""}>Pronta pra gravar</label>
+    <div class="links">${((r&&r.arquivos)||[]).map(l=>`<a href="${esc(l.url)}" target="_blank">↗ ${esc(l.name||"link")}</a>`).join("")}</div>
+    <div class="erro" id="fErro"></div></section>`;
+  gRod.innerHTML = `<button class="bt l" onclick="${r?`ver('${d}','${h}')`:`fechar()`}">Cancelar</button><span class="esp"></span><button class="bt v" id="bSalvar" onclick="salvar()">Salvar</button>`;
+  abrirGav(); fTema.focus();
 }
-async function entrar(){
-  lErro.textContent = "";
+async function entrar(ev){
+  if(ev) ev.preventDefault(); lErro.textContent = "";
   try{
     const j = await (await fetch(`${API}/login.php`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:fSenha.value})})).json();
-    if(!j.ok) { lErro.textContent = j.error || "Senha incorreta."; return; }
-    localStorage.setItem(TKEY, j.token); dlgLogin.close(); if(depoisLogin) depoisLogin();
+    if(!j.ok){ lErro.textContent = j.error || "Senha incorreta."; return; }
+    localStorage.setItem(TKEY, j.token); editar(G.d,G.h);
   }catch(e){ lErro.textContent = "Não consegui falar com o servidor."; }
 }
 async function salvar(){
-  const t = fTitulo.value.trim(); if(!t){ fErro.textContent = "Escreva o tema."; return; }
-  const r = rowDe(atual.d, atual.h);
-  const c = r && CFG.chaves[String(r.id)];
+  const t = fTema.value.trim(); if(!t){ fErro.textContent = "Escreva o tema."; return; }
+  const r = rowDe(G.d, G.h), c = r && CFG.chaves[String(r.id)];
   const titulo = (c && r.titulo===c.orig && t===c.chave) ? r.titulo : t;
   const body = r ? {slug:SLUG, id:r.id, day:r.day, categoria:r.categoria, titulo, arquivos:r.arquivos||[], color:r.color, concluido:fPronta.checked}
-                 : {slug:SLUG, day:atual.d, categoria:CAT[atual.h], titulo, arquivos:[], concluido:fPronta.checked};
+                 : {slug:SLUG, day:G.d, categoria:CAT[G.h], titulo, arquivos:[], concluido:fPronta.checked};
   bSalvar.disabled = true;
   try{
     const j = await (await fetch(`${API}/log-save.php`,{method:"POST",headers:{"Content-Type":"application/json","X-Team-Token":token()},body:JSON.stringify(body)})).json();
-    if(!j.ok){ if(/login/i.test(j.error||"")){ localStorage.removeItem(TKEY); dlg.close(); depoisLogin=()=>{ dlg.showModal(); }; dlgLogin.showModal(); return; } fErro.textContent = j.error || "Não salvou."; return; }
-    dlg.close(); await carregar();
-  }catch(e){ fErro.textContent = "Não consegui salvar. Tente de novo."; }
-  finally{ bSalvar.disabled = false; }
+    if(!j.ok){ if(/login/i.test(j.error||"")){ localStorage.removeItem(TKEY); editar(G.d,G.h); return; } fErro.textContent = j.error || "Não salvou."; bSalvar.disabled=false; return; }
+    await carregar(); ver(G.d,G.h);
+  }catch(e){ fErro.textContent = "Não consegui salvar. Tente de novo."; bSalvar.disabled=false; }
 }
 render(); carregar();
 </script>
