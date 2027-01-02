@@ -74,6 +74,21 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 60px}
 .clone video{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--azul);flex:none}
 .clone .ph{width:150px;aspect-ratio:9/16;border-radius:12px;background:var(--fundo);border:1px dashed #C9D1D9;flex:none;display:flex;align-items:center;justify-content:center;color:#A7B0BA;font-size:12px;text-align:center;padding:10px}
 .clone p{font-size:14px;color:var(--cinza);line-height:1.5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.duo .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.duo video,.duo .ph,.duo .drop{width:100%;aspect-ratio:9/16;border-radius:12px;flex:none}
+.duo video{object-fit:cover;background:var(--azul)}
+.duo .ph{background:var(--fundo);border:1px dashed #C9D1D9;display:flex;align-items:center;justify-content:center;color:#A7B0BA;font-size:12px;text-align:center;padding:10px}
+.duo p{font-size:13px;color:var(--cinza);line-height:1.45}
+.duo .bt{justify-content:center;padding:10px 12px;font-size:13px}
+.drop{border:2px dashed #C9D1D9;background:var(--fundo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;color:var(--azul);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.drop span{font-size:12px;font-weight:400;color:var(--cinza)}
+.drop .ic{font-size:26px;line-height:1}
+.drop.on,.drop:hover{border-color:var(--verde);background:#F3F8EA}
+.drop.env{cursor:default}
+.pbar{width:80%;height:6px;border-radius:6px;background:#E3E8ED;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--verde);transition:width .2s}
+.vers a{display:block;font-size:12px;color:var(--cinza);margin-top:2px}
 .bt{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none}
 .bt.v{background:var(--verde);color:var(--azul)}
 .bt.l{background:var(--fundo);color:var(--azul)}
@@ -243,9 +258,10 @@ function ver(d,h){
   G = {d,h}; cab(d,h,r);
   const K = h==="12h" ? d : d+"-18h", c = CFG.copys[K] || null, E = (CFG.editor||{})[K] || {};
   const ec = E.clone, cl = ec ? ec.url : cloneDe(K,r);
-  let x = `<section><div class="rot">Clone do Marcelo</div><div class="clone">` + (cl
-    ? `<video src="${esc(cl)}" controls preload="metadata" playsinline></video><div><p>${ec ? `Arquivo original ${esc(ec.res||"")} · ${mb(ec.size)}` : "Vídeo do clone pronto pra edição."}</p><br><a class="bt v" href="${esc(cl)}" download>↓ Baixar clone</a></div>`
-    : `<div class="ph">Clone<br>ainda não gerado</div><div><p>Quando o clone for gerado, ele aparece aqui pra baixar.</p></div>`) + `</div></section>`;
+  const clHTML = cl
+    ? `<video src="${esc(cl)}" controls preload="metadata" playsinline></video><p>${ec ? `Original ${esc(ec.res||"")} · ${mb(ec.size)}` : "Vídeo do clone pronto pra edição."}</p><a class="bt v" href="${esc(cl)}" download>↓ Baixar clone</a>`
+    : `<div class="ph">Clone<br>ainda não gerado</div><p>Quando o clone for gerado, ele aparece aqui pra baixar.</p>`;
+  let x = `<section><div class="duo"><div class="col"><div class="rot" style="margin:0">Clone do Marcelo (IA)</div>${clHTML}</div><div class="col" id="colPronto"><div class="rot" style="margin:0">Vídeo pronto (edição)</div>${prontoHTML(r)}</div></div></section>`;
   const cs = (E.cenas||[]).slice().sort((a,b)=>(a.tipo==="doc")-(b.tipo==="doc"));
   x += `<section><div class="rot">Cenas</div>` + (cs.length
     ? `<div class="cenas-top"><p>${cs.length} arquivos · ${mb(E.zip.size)} · qualidade original</p><span><button class="vt-lnk" onclick="verTudo()">Ver tudo</button> <a class="bt v" href="${esc(E.zip.url)}" download>↓ Baixar todas as cenas</a></span></div>`
@@ -258,6 +274,48 @@ function ver(d,h){
   gCorpo.innerHTML = x;
   gRod.innerHTML = (c ? `<button class="bt v" id="bCop" onclick="copiar()">Copiar fala</button>` : "") + `<span class="esp"></span><button class="lnk" onclick="editar('${d}','${h}')">Editar tema</button>`;
   abrirGav(); gCorpo.scrollTop = 0;
+}
+// VÍDEO PRONTO: o editor solta o vídeo editado no card; fica salvo nos arquivos da linha do calendário (pronto:true)
+function prontos(r){ return ((r&&r.arquivos)||[]).filter(a=>a && a.pronto && a.url); }
+function dataBR(iso){ try{ const t=new Date(iso); return t.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" às "+t.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function prontoHTML(r){
+  const vs = prontos(r), v = vs[vs.length-1];
+  const inp = `<input type="file" id="fPronto" accept="video/*" hidden onchange="subirPronto(this.files[0])">`;
+  if(v) return `<video src="${esc(v.url)}" controls preload="metadata" playsinline></video><p>Enviado ${esc(dataBR(v.em))}${v.size?` · ${mb(v.size)}`:""}</p><a class="bt v" href="${esc(v.url)}" download>↓ Baixar vídeo</a><button class="bt l" onclick="escolherPronto()">Trocar vídeo</button>${inp}` +
+    (vs.length>1 ? `<div class="vers">${vs.slice(0,-1).reverse().map((a,i)=>`<a href="${esc(a.url)}" target="_blank">↗ Versão anterior ${vs.length-1-i} · ${esc(dataBR(a.em))}</a>`).join("")}</div>` : "");
+  return `<div class="drop" id="dropPronto" onclick="escolherPronto()" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="event.preventDefault();this.classList.remove('on');subirPronto(event.dataTransfer.files[0])"><div class="ic">⬆</div>Soltar o vídeo pronto aqui<span>ou toque para escolher · até 512 MB</span></div><p>Depois do envio, o vídeo fica salvo aqui pra assistir.</p>${inp}`;
+}
+let VOLTA = false;
+function pedirLogin(){ VOLTA = true; editar(G.d,G.h); }
+function escolherPronto(){ if(!token()){ pedirLogin(); return; } fPronto.click(); }
+function subirPronto(f){
+  if(!f) return;
+  if(!token()){ pedirLogin(); return; }
+  const col = document.getElementById("colPronto");
+  const msg = t => { col.innerHTML = `<div class="rot" style="margin:0">Vídeo pronto (edição)</div><div class="drop env">${t}</div>`; };
+  if(!/^video\//.test(f.type) && !/\.(mp4|mov|m4v|webm)$/i.test(f.name)){ alert("Escolha um arquivo de vídeo (mp4 ou mov)."); return; }
+  if(f.size > 512*1024*1024){ alert("O vídeo passa de 512 MB. Exporte em tamanho menor e tente de novo."); return; }
+  const {d,h} = G;
+  msg(`<div class="ic">⬆</div>Enviando ${esc(f.name)}<div class="pbar"><i id="pBar"></i></div><span id="pTxt">0%</span>`);
+  const fd = new FormData(); fd.append("slug", SLUG); fd.append("file", f);
+  const x = new XMLHttpRequest(); x.open("POST", `${API}/media-upload.php`); x.setRequestHeader("X-Team-Token", token());
+  x.upload.onprogress = e => { if(e.lengthComputable){ const p=Math.round(100*e.loaded/e.total); pBar.style.width=p+"%"; pTxt.textContent = p<100 ? p+"% · "+mb(e.loaded)+" de "+mb(e.total) : "Processando no servidor…"; } };
+  const erro = t => { msg(`<div class="ic">!</div>${esc(t)}<span>Toque em fechar e abra a copy de novo para tentar.</span>`); };
+  x.onerror = () => erro("A conexão caiu no envio.");
+  x.onload = async () => {
+    let j = {}; try{ j = JSON.parse(x.responseText); }catch(e){}
+    if(!j.ok){ if(x.status===401){ localStorage.removeItem(TKEY); pedirLogin(); return; } erro(j.error || "O servidor não aceitou o vídeo."); return; }
+    try{
+      // relê a linha AO VIVO antes de gravar, pra nunca apagar anexo de ninguém
+      const L = await (await fetch(`${API}/log-list.php?slug=${SLUG}&_=${Date.now()}`,{cache:"no-store"})).json();
+      const base = L.rows.find(r=>r.day===d && r.categoria===CAT[h]); if(!base){ erro("A copy deste dia não foi encontrada."); return; }
+      const arquivos = (base.arquivos||[]).concat([{name:"Vídeo pronto", url:j.url, tipo:"video", pronto:true, arquivo:f.name, size:j.size||f.size, em:new Date().toISOString()}]);
+      const s = await (await fetch(`${API}/log-patch.php`,{method:"POST",headers:{"Content-Type":"application/json","X-Team-Token":token()},body:JSON.stringify({slug:SLUG,id:base.id,arquivos})})).json();
+      if(!s.ok){ erro(s.error || "O vídeo subiu, mas não salvou no card."); return; }
+      await carregar(); if(G && G.d===d && G.h===h && gav.classList.contains("on")) ver(d,h);
+    }catch(e){ erro("O vídeo subiu, mas não salvou no card."); }
+  };
+  x.send(fd);
 }
 // foto: baixa a cópia .bin (bytes originais) e salva com o nome certo
 async function baixar(ev,a){
@@ -292,7 +350,7 @@ async function entrar(ev){
   try{
     const j = await (await fetch(`${API}/login.php`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:fSenha.value})})).json();
     if(!j.ok){ lErro.textContent = j.error || "Senha incorreta."; return; }
-    localStorage.setItem(TKEY, j.token); editar(G.d,G.h);
+    localStorage.setItem(TKEY, j.token); if(VOLTA){ VOLTA=false; ver(G.d,G.h); } else editar(G.d,G.h);
   }catch(e){ lErro.textContent = "Não consegui falar com o servidor."; }
 }
 async function salvar(){
