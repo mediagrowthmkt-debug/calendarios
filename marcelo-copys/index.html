@@ -115,6 +115,16 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 60px}
   .data{grid-row:span 2;flex-direction:column;gap:0}
   .slot::before{content:attr(data-h);font-size:11px;font-weight:600;color:var(--cinza);width:30px;flex:none;margin-top:2px}
 }
+
+/* destaque 12h / 18h */
+.cab .h12,.cab .h18{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 12px;border-radius:999px;font-size:13px;letter-spacing:.5px;color:#fff}
+.cab .h12{background:var(--verde);color:var(--preto)}.cab .h18{background:var(--azul)}
+.cab small{font-weight:500;text-transform:none;letter-spacing:0;opacity:.85}
+.slot[data-h="12h"]{border-left:4px solid var(--verde)}.slot[data-h="18h"]{border-left:4px solid var(--azul)}
+.slot{padding-left:12px!important}
+.hb{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px;margin-left:6px;vertical-align:middle}
+.hb.h12{background:var(--verde);color:var(--preto)}.hb.h18{background:var(--azul);color:#fff}
+@media(max-width:760px){.slot[data-h="12h"]::before{color:#5f8a1c}.slot[data-h="18h"]::before{color:var(--azul)}.slot::before{font-weight:800!important}}
 </style>
 </head>
 <body>
@@ -127,7 +137,7 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 60px}
   <div class="barra"><div><i id="progBar"></i></div></div>
 </header>
 <main>
-  <div class="cab"><span></span><span>12h</span><span>18h</span></div>
+  <div class="cab"><span></span><span class="h12">12h <small>CORE Marcelo</small></span><span class="h18">18h <small>Conteúdo MG</small></span></div>
   <div id="lista"></div>
   <div class="legenda">
     <span><i class="s-pronta"></i>Pronta</span>
@@ -221,7 +231,7 @@ const ROT_ST = {pronta:"Pronta pra gravar", revisar:"Revisar", escrita:"Escrita"
 let G = null;
 function cab(d,h,r){
   const dt = new Date(d+"T12:00:00");
-  gData.textContent = `${SEM[dt.getDay()]} ${String(dt.getDate()).padStart(2,"0")} · ${h}`;
+  gData.innerHTML = `${SEM[dt.getDay()]} ${String(dt.getDate()).padStart(2,"0")} <span class="hb ${h==="12h"?"h12":"h18"}">${h}</span>`;
   if(r){ const s=status(r); gSt.className="st "+s; gSt.textContent=ROT_ST[s]; gSt.style.display=""; } else gSt.style.display="none";
   gTit.textContent = r ? nome(r) : "Nova copy";
 }
